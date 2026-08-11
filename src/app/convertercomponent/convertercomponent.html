@@ -1,0 +1,20 @@
+<div class="converter-container">
+    <h2>Converter Binary to Hexadecimal</h2>
+
+    <div class="controls-row">
+        <div class="select-group">
+            @for (bit of bits; track $index; let i = $index) {
+            <select [(ngModel)]="bits[i]">
+                @for (opt of options; track opt) {
+                <option [value]="opt">{{ opt }}</option>
+                }
+            </select>
+            }
+        </div>
+        <button (click)="converter()">Converter</button>
+    </div>
+
+    <div class="result-section">
+        <h3>Hexadecimal = <span>{{ hexadecimalResult }}</span></h3>
+    </div>
+</div>
