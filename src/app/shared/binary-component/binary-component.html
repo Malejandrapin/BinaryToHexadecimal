@@ -1,20 +1,28 @@
-<div class="converter-container">
-    <h2>Converter Binary to Hexadecimal</h2>
+<div class="converter-card">
 
-    <div class="controls-row">
-        <div class="select-group">
-            @for (bit of bits; track $index; let i = $index) {
-            <select [(ngModel)]="bits[i]">
-                @for (opt of options; track opt) {
-                <option [value]="opt">{{ opt }}</option>
-                }
-            </select>
-            }
-        </div>
-        <button (click)="converter()">Converter</button>
+    <h2>Converter to  Binary to Decimal and Hexadecimal</h2>
+
+    <div class="form-group">
+        <label>Binary Number</label>
+        <input type="text" [(ngModel)]="binaryNumber" (input)="convert()" placeholder="Example: 11100111">
     </div>
 
-    <div class="result-section">
-        <h3>Hexadecimal = <span>{{ hexadecimalResult }}</span></h3>
+    <div class="form-group">
+        <label>Converter to:</label>
+        <select [(ngModel)]="conversionType" (change)="convert()">
+            <option value="decimal">Decimal</option>
+            <option value="hexadecimal">Hexadecimal</option>
+        </select>
     </div>
+
+    <div class="result-container" *ngIf="result">
+        <span class="title">RESULT:</span>
+        <h3>{{ result }}</h3>
+    </div>
+
+    <div class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+
 </div>
+`

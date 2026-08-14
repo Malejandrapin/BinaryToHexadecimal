@@ -9,19 +9,40 @@ import { CommonModule } from '@angular/common';
   styleUrl: './binary-component.scss',
 })
 export class BinaryComponent {
-    bits: string[] = ['0', '0', '0', '0','0', '0', '0', '0'];
-  
-  options: string[] = ['0', '1'];
+  binaryNumber: string = '';
+  conversionType: 'decimal' | 'hexadecimal' = 'decimal';
 
-  hexadecimalResult: string = '';
+  result: string = '';
+  errorMessage: string = '';
 
-  converter(): void {
-    const binaryString = this.bits.join('');
-    
-    // Primero convierrto de binario (base 2) a decimal
-    const decimalValue = parseInt(binaryString, 2);
-    
-    // Luego se convierte de decimal a hexadecimal (base 16) 
-    this.hexadecimalResult = decimalValue.toString(16).toUpperCase();
+  convert(): void {
+
+    this.errorMessage = '';
+    this.result = '';
+
+    if (!this.binaryNumber) {
+      return;
+    }
+
+    const binaryRegex = /^[01]+$/;
+
+    if (!binaryRegex.test(this.binaryNumber)) {
+      this.errorMessage =
+        'Solo se permiten valores binarios (0 y 1)';
+      return;
+    }
+
+    const decimalValue = parseInt(this.binaryNumber, 2);
+
+    switch (this.conversionType) {
+
+      case 'decimal':
+        this.result = decimalValue.toString();
+        break;
+
+      case 'hexadecimal':
+        this.result = decimalValue.toString(16).toUpperCase();
+        break;
+    }
   }
 }
