@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Convertercomponent } from './convertercomponent';
+import { BinaryComponent } from './binary-component';
 
-describe('Convertercomponent', () => {
-  let component: Convertercomponent;
-  let fixture: ComponentFixture<Convertercomponent>;
+describe('BinaryComponent', () => {
+  let component: BinaryComponent;
+  let fixture: ComponentFixture<BinaryComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Convertercomponent],
+      imports: [BinaryComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Convertercomponent);
+    fixture = TestBed.createComponent(BinaryComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -3,13 +3,13 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-convertercomponent',
+  selector: 'app-binary-component',
   imports: [FormsModule, CommonModule],
-  templateUrl: './convertercomponent.html',
-  styleUrl: './convertercomponent.scss',
+  templateUrl: './binary-component.html',
+  styleUrl: './binary-component.scss',
 })
-export class Convertercomponent {
-  bits: string[] = ['0', '0', '0', '0','0', '0', '0', '0'];
+export class BinaryComponent {
+    bits: string[] = ['0', '0', '0', '0','0', '0', '0', '0'];
   
   options: string[] = ['0', '1'];
 
