@@ -1,20 +1,123 @@
-<div class="converter-container">
-    <h2>Converter Binary to Hexadecimal</h2>
-
-    <div class="controls-row">
-        <div class="select-group">
-            @for (bit of bits; track $index; let i = $index) {
-            <select [(ngModel)]="bits[i]">
-                @for (opt of options; track opt) {
-                <option [value]="opt">{{ opt }}</option>
-                }
-            </select>
-            }
+<div class="layout-container">
+    <nav class="navbar">
+        <div class="container-header">
+            <span class="app-icon"> 🔄️</span>
+            <h1 class="app-title">App Converter</h1>
         </div>
-        <button (click)="converter()">Converter</button>
-    </div>
+    </nav>
 
-    <div class="result-section">
-        <h3>Hexadecimal = <span>{{ hexadecimalResult }}</span></h3>
-    </div>
+    <main class="content-area">
+        <div>
+            <label>
+                <input type="radio" name="typeConverter" value="binary" [(ngModel)]="typeConverter">
+                Binary
+            </label>
+            <label>
+                <input type="radio" name="typeConverter" value="decimal" [(ngModel)]="typeConverter">
+                Decimal
+            </label>
+            <label>
+                <input type="radio" name="typeConverter" value="hexadecimal" [(ngModel)]="typeConverter">
+                Hexadecimal
+            </label>
+        </div>
+        @if (typeConverter === 'binary') {
+        <ng-container *ngTemplateOutlet="binary"></ng-container>
+        }
+        @else if (typeConverter === 'decimal') {
+        <ng-container *ngTemplateOutlet="decimal"></ng-container>
+        }
+        @else {
+        <ng-container *ngTemplateOutlet="hexadecimal"></ng-container>
+        }
+
+        <ng-template #binary>
+            <div class="converter-card">
+
+                <h2 class="title">Converter from Binary to Decimal and Hexadecimal</h2>
+
+                <div class="form-group">
+                    <label>Binary Number</label>
+                    <input type="text" [(ngModel)]="inputValue" (input)="convert()" placeholder="Example: 11100111">
+                </div>
+
+                <div class="form-group">
+                    <label>Converter to:</label>
+                    <select [(ngModel)]="conversionType" (change)="convert()">
+                        <option value="decimal">Decimal</option>
+                        <option value="hexadecimal">Hexadecimal</option>
+                    </select>
+                </div>
+
+                <div class="result-container" *ngIf="result">
+                    <span class="title">RESULT:</span>
+                    <h3>{{ result }}</h3>
+                </div>
+
+                <div class="error" *ngIf="errorMessage">
+                    {{ errorMessage }}
+                </div>
+
+            </div>
+        </ng-template>
+        <ng-template #decimal>
+            <div class="converter-card">
+                <h2 class="title">Converter from Decimal to Binary and Hexadecimal</h2>
+
+                <div class="form-group">
+                    <label>Decimal Number</label>
+                    <input type="text" [(ngModel)]="inputValue" (input)="convert()" placeholder="Example: 15">
+                </div>
+
+                <div class="form-group">
+                    <label>Converter to:</label>
+                    <select [(ngModel)]="conversionType" (change)="convert()">
+                        <option value="binary">Binary</option>
+                        <option value="hexadecimal">Hexadecimal</option>
+                    </select>
+                </div>
+
+                <div class="result-container" *ngIf="result">
+                    <span class="title">RESULT:</span>
+                    <h3>{{ result }}</h3>
+                </div>
+
+                <div class="error" *ngIf="errorMessage">
+                    {{ errorMessage }}
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #hexadecimal>
+            <div class="converter-card">
+                <h2 class="title">Converter from Hexadecimal to Binary and Decimal</h2>
+
+                <div class="form-group">
+                    <label>Hexadecimal Number</label>
+                    <input type="text" [(ngModel)]="inputValue" (input)="convert()" placeholder="Example: E7">
+                </div>
+
+                <div class="form-group">
+                    <label>Converter to:</label>
+                    <select [(ngModel)]="conversionType" (change)="convert()">
+                        <option value="binary">Binary</option>
+                        <option value="decimal">Decimal</option>
+                    </select>
+                </div>
+
+                <div class="result-container" *ngIf="result">
+                    <span class="title">RESULT:</span>
+                    <h3>{{ result }}</h3>
+                </div>
+
+                <div class="error" *ngIf="errorMessage">
+                    {{ errorMessage }}
+                </div>
+            </div>
+        </ng-template>
+    </main>
+
+    <footer class="footer-area">
+        <P>App Converter</P>
+        <p>Maira Alejandra Pinilla </p>
+    </footer>
 </div>
