@@ -1,1 +1,25 @@
-<p>hexadecimal-component works!</p>
+<div class="converter-card"> 
+  <h2>Converter from Hexadecimal to Binary and Decimal</h2> 
+  
+  <div class="form-group"> 
+    <label>Hexadecimal Number</label> 
+    <input type="text" [(ngModel)]="hexadecimalNumber" (input)="convert()" placeholder="Example: E7"> 
+  </div> 
+  
+  <div class="form-group"> 
+    <label>Converter to:</label> 
+    <select [(ngModel)]="conversionType" (change)="convert()"> 
+      <option value="binary">Binary</option> 
+      <option value="decimal">Decimal</option> 
+    </select> 
+  </div> 
+  
+  <div class="result-container" *ngIf="result"> 
+    <span class="title">RESULT:</span> 
+    <h3>{{ result }}</h3> 
+  </div> 
+  
+  <div class="error" *ngIf="errorMessage"> 
+    {{ errorMessage }} 
+  </div> 
+</div>
