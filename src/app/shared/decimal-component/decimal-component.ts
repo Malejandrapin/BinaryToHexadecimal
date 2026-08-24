@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { ConverterService } from '../../services/converter-service'
+import { ResultErrorComponenet } from '../result-error-component/result-error-componenet/result-error-componenet'
 
 @Component({
   selector: 'app-decimal-component',
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, ResultErrorComponenet],
   templateUrl: './decimal-component.html',
   styleUrl: './decimal-component.scss',
 })
@@ -15,6 +17,8 @@ export class DecimalComponent {
   result: string = '';
   errorMessage: string = '';
 
+  private converterService = inject(ConverterService);
+
   convert(): void {
     this.errorMessage = '';
     this.result = '';
@@ -22,21 +26,19 @@ export class DecimalComponent {
     if (!this.decimalNumber) {
       return;
     }
-    const decimalRegex = /^[0-9]+$/;
 
-    if (!decimalRegex.test(this.decimalNumber)) {
-      this.errorMessage = 'Solo se permiten números enteros positivos';
+    if (!this.converterService.isValidNumberDecimal(this.decimalNumber)) {
+      this.errorMessage = 'Only positive whole numbers are allowed';
       return;
     }
-    const decimalValue = parseInt(this.decimalNumber, 10);
 
     switch (this.conversionType) {
       case 'binary':
-        this.result = decimalValue.toString(2);
+        this.result = this.converterService.decimalToBinary(this.decimalNumber);
         break;
 
       case 'hexadecimal':
-        this.result = decimalValue.toString(16).toUpperCase();
+        this.result = this.converterService.decimalToHexadecimal(this.decimalNumber);
         break;
     }
   }

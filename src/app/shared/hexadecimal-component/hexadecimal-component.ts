@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { ConverterService } from '../../services/converter-service'
+import { ResultErrorComponenet } from '../result-error-component/result-error-componenet/result-error-componenet'
 
 @Component({
   selector: 'app-hexadecimal-component',
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, ResultErrorComponenet],
   templateUrl: './hexadecimal-component.html',
   styleUrl: './hexadecimal-component.scss',
 })
@@ -15,6 +17,8 @@ export class HexadecimalComponent {
   result: string = '';
   errorMessage: string = '';
 
+  private converterService = inject(ConverterService);
+
   convert(): void {
     this.errorMessage = '';
     this.result = '';
@@ -22,21 +26,19 @@ export class HexadecimalComponent {
     if (!this.hexadecimalNumber) {
       return;
     }
-    const hexRegex = /^[0-9A-Fa-f]+$/;
 
-    if (!hexRegex.test(this.hexadecimalNumber)) {
-      this.errorMessage = 'Solo se permiten caracteres hexadecimales (0-9, A-F)';
+    if (!this.converterService.isValidNumberHexadecimal(this.hexadecimalNumber)) {
+      this.errorMessage = 'Only hexadecimal characters are allowed (0-9, A-F)';
       return;
     }
-    const decimalValue = parseInt(this.hexadecimalNumber, 16);
 
     switch (this.conversionType) {
       case 'binary':
-        this.result = decimalValue.toString(2);
+        this.result = this.converterService.hexadecimalToBinary(this.hexadecimalNumber);
         break;
 
       case 'decimal':
-        this.result = decimalValue.toString();
+        this.result = this.converterService.hexadecimalToDecimal(this.hexadecimalNumber);
         break;
     }
   }

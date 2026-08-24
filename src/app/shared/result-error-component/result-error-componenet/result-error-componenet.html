@@ -1,0 +1,9 @@
+  <div class="result-container" *ngIf="result">
+        <span class="title">RESULT:</span>
+        <h3>{{ result }}</h3>
+    </div>
+
+    <div class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+    

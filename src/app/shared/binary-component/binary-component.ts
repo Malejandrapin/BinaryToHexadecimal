@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { ConverterService } from '../../services/converter-service'
+import { ResultErrorComponenet } from '../result-error-component/result-error-componenet/result-error-componenet'
 
 @Component({
   selector: 'app-binary-component',
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, ResultErrorComponenet],
   templateUrl: './binary-component.html',
   styleUrl: './binary-component.scss',
 })
@@ -15,6 +17,8 @@ export class BinaryComponent {
   result: string = '';
   errorMessage: string = '';
 
+  private converterService = inject(ConverterService);
+
   convert(): void {
 
     this.errorMessage = '';
@@ -24,24 +28,20 @@ export class BinaryComponent {
       return;
     }
 
-    const binaryRegex = /^[01]+$/;
-
-    if (!binaryRegex.test(this.binaryNumber)) {
+    if (!this.converterService.isValidNumberBinary(this.binaryNumber)) {
       this.errorMessage =
-        'Solo se permiten valores binarios (0 y 1)';
+        'Only binary values (0 and 1) are allowed';
       return;
     }
-
-    const decimalValue = parseInt(this.binaryNumber, 2);
 
     switch (this.conversionType) {
 
       case 'decimal':
-        this.result = decimalValue.toString();
+        this.result = this.converterService.binaryToDecimal(this.binaryNumber);
         break;
 
       case 'hexadecimal':
-        this.result = decimalValue.toString(16).toUpperCase();
+        this.result = this.converterService.binaryToHexadecimal(this.binaryNumber);
         break;
     }
   }
