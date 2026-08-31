@@ -2,7 +2,9 @@ import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ConverterService } from '../../services/converter-service'
+import { ValidatorService } from '../../services/validator-service'
 import { ResultErrorComponenet } from '../result-error-component/result-error-componenet/result-error-componenet'
+import { NumberSystem } from '../../types/number-system.type'
 
 @Component({
   selector: 'app-binary-component',
@@ -12,12 +14,13 @@ import { ResultErrorComponenet } from '../result-error-component/result-error-co
 })
 export class BinaryComponent {
   binaryNumber: string = '';
-  conversionType: 'decimal' | 'hexadecimal' = 'decimal';
+  conversionType: Exclude<NumberSystem, 'binary'> = 'decimal';
 
   result: string = '';
   errorMessage: string = '';
 
   private converterService = inject(ConverterService);
+  private validatorService = inject(ValidatorService);
 
   convert(): void {
 
@@ -28,7 +31,7 @@ export class BinaryComponent {
       return;
     }
 
-    if (!this.converterService.isValidNumberBinary(this.binaryNumber)) {
+    if (!this.validatorService.isValidNumberBinary(this.binaryNumber)) {
       this.errorMessage =
         'Only binary values (0 and 1) are allowed';
       return;

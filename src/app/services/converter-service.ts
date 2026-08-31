@@ -5,16 +5,7 @@ import { Injectable } from '@angular/core';
 })
 export class ConverterService {
 
-  //I do the validation service with regular expressions
-  isValidNumberBinary(value: string): boolean {
-    return /^[01]+$/.test(value);
-  }
-  isValidNumberDecimal(value: string): boolean {
-    return /^[0-9]+$/.test(value);
-  }
-  isValidNumberHexadecimal(value: string): boolean {
-    return /^[0-9A-Fa-f]+$/.test(value);
-  }
+
 
   //Conversion from binary to decimal and hexadecimal
   binaryToDecimal(value: string): string {
